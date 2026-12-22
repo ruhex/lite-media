@@ -1,0 +1,141 @@
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  a { color: inherit; text-decoration: none; }
+
+  :focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+
+  .hidden { display: none !important; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 140ms var(--ease), color 140ms var(--ease), transform 140ms var(--ease);
+  }
+
+  .btn-primary {
+    background: #f1f1f1;
+    color: #0f0f0f;
+  }
+  .btn-primary:hover { background: #ffffff; }
+
+  .btn-block { width: 100%; height: 42px; }
+
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 140ms var(--ease), color 140ms var(--ease);
+  }
+  .pill-btn:hover { background: rgba(255, 255, 255, 0.18); }
+  .pill-btn.active {
+    background: #f1f1f1;
+    color: #0f0f0f;
+    font-weight: 600;
+  }
+  .pill-btn-sm { height: 32px; padding: 0 12px; font-size: 12.5px; }
+
+  .circle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    flex-shrink: 0;
+    transition: background 140ms var(--ease), color 140ms var(--ease), transform 140ms var(--ease);
+  }
+  .circle-btn:hover { background: rgba(255, 255, 255, 0.2); }
+  .circle-btn svg { width: 18px; height: 18px; display: block; }
+  .circle-btn-lg { width: 42px; height: 42px; }
+  .circle-btn-lg svg { width: 22px; height: 22px; }
+  .circle-btn-text { font-size: 12px; font-weight: 700; }
+
+  .circle-btn.is-fav { color: var(--gold); background: rgba(251, 191, 36, 0.16); }
+  .circle-btn.is-watched { color: var(--green); background: rgba(34, 197, 94, 0.16); }
+  .circle-btn.is-cc { color: var(--red); background: rgba(255, 255, 255, 0.18); }
+
+  .btn-ico, .pill-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  .btn-ico svg, .pill-ico svg, .search-icon svg { width: 100%; height: 100%; display: block; }
+
+  .select-sm {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    border: none;
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .select-sm:hover { background: rgba(255, 255, 255, 0.16); }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='20' fill='%23171717'/%3E%3Crect x='16' y='18' width='48' height='44' rx='9' fill='none' stroke='%23E5E5E5' stroke-width='3.5'/%3E%3Crect x='21' y='24' width='5' height='6' rx='1.5' fill='%23737373'/%3E%3Crect x='21' y='37' width='5' height='6' rx='1.5' fill='%23737373'/%3E%3Crect x='21' y='50' width='5' height='6' rx='1.5' fill='%23737373'/%3E%3Crect x='54' y='24' width='5' height='6' rx='1.5' fill='%23737373'/%3E%3Crect x='54' y='37' width='5' height='6' rx='1.5' fill='%23737373'/%3E%3Crect x='54' y='50' width='5' height='6' rx='1.5' fill='%23737373'/%3E%3Cpath d='M35 30L49 40L35 50V30Z' fill='%23EF4444'/%3E%3C/svg%3E") center / cover no-repeat;
+    flex-shrink: 0;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: #242424;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 500;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    z-index: 200;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinning svg { animation: spin 0.9s linear infinite; }
+}

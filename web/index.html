@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f0f">
+  <title>LiteMedia</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='20' fill='%23171717'/%3E%3Crect x='16' y='18' width='48' height='44' rx='9' fill='none' stroke='%23E5E5E5' stroke-width='3.5'/%3E%3Crect x='21' y='24' width='5' height='6' rx='1.5' fill='%23737373'/%3E%3Crect x='21' y='37' width='5' height='6' rx='1.5' fill='%23737373'/%3E%3Crect x='21' y='50' width='5' height='6' rx='1.5' fill='%23737373'/%3E%3Crect x='54' y='24' width='5' height='6' rx='1.5' fill='%23737373'/%3E%3Crect x='54' y='37' width='5' height='6' rx='1.5' fill='%23737373'/%3E%3Crect x='54' y='50' width='5' height='6' rx='1.5' fill='%23737373'/%3E%3Cpath d='M35 30L49 40L35 50V30Z' fill='%23EF4444'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles/01-tokens.css?v=5">
+  <link rel="stylesheet" href="/styles/02-base.css?v=5">
+  <link rel="stylesheet" href="/styles/03-layout.css?v=5">
+  <link rel="stylesheet" href="/styles/04-grid.css?v=5">
+  <link rel="stylesheet" href="/styles/05-player.css?v=5">
+</head>
+<body>
+  <!-- Auth Gate -->
+  <section id="login-view" class="login-view hidden" aria-label="Sign in">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1>LiteMedia</h1>
+      </div>
+      <p class="login-sub" data-i18n="auth.subtitle"></p>
+      <form id="login-form" class="login-form">
+        <label class="field">
+          <span data-i18n="auth.username"></span>
+          <input id="login-user" name="username" type="text" autocomplete="username" value="admin" required>
+        </label>
+        <label class="field">
+          <span data-i18n="auth.password"></span>
+          <input id="login-pass" name="password" type="password" autocomplete="current-password" required autofocus>
+        </label>
+        <div id="login-error" class="login-error hidden" role="alert"></div>
+        <button id="login-submit" type="submit" class="btn btn-primary btn-block" data-i18n="auth.submit"></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main App Shell -->
+  <div id="app-view" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button id="brand-home" type="button" class="brand-btn" title="Home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">LiteMedia</span>
+        </button>
+
+        <div class="search-wrap">
+          <span class="search-icon" data-icon="search" aria-hidden="true"></span>
+          <input id="search-input" type="search" data-i18n-placeholder="nav.search" autocomplete="off" spellcheck="false">
+          <button id="search-clear" type="button" class="icon-btn-sm hidden" data-icon="x" aria-label="Clear"></button>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="btn-pair-tv" type="button" class="pill-btn" data-i18n-title="pair.buttonTitle">
+            <span class="btn-ico" data-icon="tv"></span>
+            <span class="hide-sm" data-i18n="pair.button"></span>
+          </button>
+          <button id="btn-rescan" type="button" class="circle-btn" data-i18n-title="nav.rescan">
+            <span class="btn-ico" data-icon="refresh"></span>
+          </button>
+          <button id="btn-lang" type="button" class="circle-btn circle-btn-text" title="Language">RU</button>
+          <button id="btn-logout" type="button" class="circle-btn hidden" data-i18n-title="nav.logout">
+            <span class="btn-ico" data-icon="logout"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <!-- Continue Watching Shelf -->
+      <section id="continue-section" class="shelf hidden">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="section.continue"></h2>
+        </div>
+        <div id="continue-rail" class="continue-rail"></div>
+      </section>
+
+      <!-- Breadcrumbs + Filters + Sort Bar -->
+      <section class="toolbar">
+        <nav id="breadcrumbs" class="breadcrumbs" aria-label="Breadcrumbs"></nav>
+
+        <div class="toolbar-controls">
+          <div id="filter-pills" class="pill-group" role="tablist">
+            <button type="button" class="pill active" data-filter="all" data-i18n="filter.all"></button>
+            <button type="button" class="pill" data-filter="favorites">
+              <span class="pill-ico" data-icon="star"></span>
+              <span data-i18n="filter.favorites"></span>
+            </button>
+            <button type="button" class="pill" data-filter="unwatched" data-i18n="filter.unwatched"></button>
+          </div>
+
+          <button id="btn-flat-toggle" type="button" class="pill-btn pill-btn-sm" data-i18n-title="filter.flatTitle">
+            <span class="btn-ico" data-icon="layers"></span>
+            <span id="flat-label" data-i18n="filter.foldersMode"></span>
+          </button>
+
+          <select id="sort-select" class="select-sm" aria-label="Sort">
+            <option value="recent" data-i18n="sort.recent"></option>
+            <option value="name" data-i18n="sort.name"></option>
+            <option value="duration" data-i18n="sort.duration"></option>
+            <option value="size" data-i18n="sort.size"></option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Folders Section -->
+      <section id="folders-section" class="catalog-section hidden">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="section.folders"></h2>
+          <span id="folders-count" class="section-meta"></span>
+        </div>
+        <div id="folders-grid" class="folders-grid"></div>
+      </section>
+
+      <!-- Videos Grid -->
+      <section id="videos-section" class="catalog-section">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="section.videos"></h2>
+          <span id="videos-count" class="section-meta"></span>
+        </div>
+        <div id="videos-grid" class="media-grid"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-ico" data-icon="film"></div>
+          <p id="empty-text"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="footer-stats"></span>
+    </footer>
+  </div>
+
+  <!-- YouTube-Style Cinema Player Modal -->
+  <div id="player-modal" class="player-modal hidden" role="dialog" aria-modal="true" aria-label="Video player">
+    <div id="pl-stage" class="player-stage">
+      <video id="pl-video" playsinline preload="metadata"></video>
+
+      <!-- Live Russian Subtitles Overlay -->
+      <div id="pl-subs" class="player-subs hidden" aria-live="polite"></div>
+      <div id="pl-status" class="player-status hidden"></div>
+
+      <!-- Top Vignette -->
+      <div id="pl-top" class="pl-overlay-top">
+        <div class="pl-title-col">
+          <h2 id="pl-title" class="pl-title"></h2>
+          <div id="pl-meta" class="pl-meta"></div>
+        </div>
+        <button id="pl-close" type="button" class="circle-btn" data-i18n-title="player.close"></button>
+      </div>
+
+      <!-- Bottom Vignette: Trickplay preview + thin YouTube red scrub bar + icon row -->
+      <div id="pl-bottom" class="pl-overlay-bottom">
+        <div id="pl-scrub" class="pl-scrub" role="slider" tabindex="0" aria-label="Seek">
+          <div id="pl-tp-wrap" class="pl-tp-wrap hidden">
+            <div id="pl-tp-img" class="pl-tp-img"></div>
+            <div id="pl-tp-time" class="pl-tp-time">0:00</div>
+          </div>
+          <div class="pl-scrub-track">
+            <div id="pl-scrub-buffered" class="pl-scrub-buffered"></div>
+            <div id="pl-scrub-fill" class="pl-scrub-fill"></div>
+            <div id="pl-scrub-thumb" class="pl-scrub-thumb"></div>
+          </div>
+        </div>
+
+        <div class="pl-controls-row">
+          <div class="pl-controls-left">
+            <button id="pl-prev" type="button" class="circle-btn hidden" data-i18n-title="player.prev"></button>
+            <button id="pl-play" type="button" class="circle-btn circle-btn-lg" aria-label="Play/Pause"></button>
+            <button id="pl-next" type="button" class="circle-btn hidden" data-i18n-title="player.next"></button>
+            <button id="pl-mute" type="button" class="circle-btn" aria-label="Mute"></button>
+            <span id="pl-time" class="pl-time">0:00 / 0:00</span>
+          </div>
+
+          <div class="pl-controls-right">
+            <button id="pl-cc" type="button" class="circle-btn" data-i18n-title="player.subtitles"></button>
+            <button id="pl-fav" type="button" class="circle-btn" data-i18n-title="player.favorite"></button>
+            <button id="pl-watched" type="button" class="circle-btn" data-i18n-title="player.watched"></button>
+            <button id="pl-mode" type="button" class="pill-btn pill-btn-sm">Direct</button>
+            <a id="pl-download" class="circle-btn" download data-i18n-title="player.download"></a>
+            <button id="pl-delete" type="button" class="circle-btn circle-btn-danger" data-i18n-title="player.delete"></button>
+            <button id="pl-fs" type="button" class="circle-btn" data-i18n-title="player.fullscreen"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TV Quick Connect Modal -->
+  <div id="pair-modal" class="player-modal hidden" role="dialog" aria-modal="true" aria-label="Connect TV">
+    <div class="pair-card">
+      <div class="pair-head">
+        <h2 data-i18n="pair.title"></h2>
+        <button id="pair-close" type="button" class="circle-btn" data-icon="x" aria-label="Close"></button>
+      </div>
+      <p class="pair-desc" data-i18n="pair.desc"></p>
+      <form id="pair-form" class="pair-form">
+        <input id="pair-code" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="000-000" required>
+        <div id="pair-error" class="login-error hidden" role="alert"></div>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="pair.approve"></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Media Confirmation Modal -->
+  <div id="delete-modal" class="player-modal hidden" role="dialog" aria-modal="true" aria-label="Delete video">
+    <div class="pair-card delete-card">
+      <div class="pair-head">
+        <h2 data-i18n="delete.title"></h2>
+        <button id="delete-close" type="button" class="circle-btn" data-icon="x" aria-label="Close"></button>
+      </div>
+      <div id="delete-name" class="delete-name"></div>
+      <p class="pair-desc" data-i18n="delete.desc"></p>
+      <div class="delete-actions">
+        <button id="delete-cancel" type="button" class="pill-btn" data-i18n="delete.cancel"></button>
+        <button id="delete-confirm" type="button" class="btn btn-danger" data-i18n="delete.confirm"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js?v=5"></script>
+</body>
+</html>

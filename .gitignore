@@ -1,0 +1,14 @@
+/litemedia
+state/
+tmp/
+.env
+.DS_Store
+*.log
+*.apk
+.gradle/
+.kotlin/
+android-tv/build/
+android-tv/app/build/
+android-tv/local.properties
+__pycache__/
+*.pyc

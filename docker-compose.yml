@@ -1,0 +1,20 @@
+services:
+  litemedia:
+    build: .
+    container_name: litemedia
+    restart: unless-stopped
+    ports:
+      - "8096:8096"
+    environment:
+      - LITEMEDIA_LISTEN=0.0.0.0:8096
+      - LITEMEDIA_MEDIA_DIR=/data/media
+      - LITEMEDIA_STATE_DIR=/data/state
+      - LITEMEDIA_SCAN_INTERVAL=300
+      - LITEMEDIA_THUMB_WORKERS=2
+      - LITEMEDIA_USER=admin
+      # Set either LITEMEDIA_PASSWORD_HASH (recommended: run `litemedia --hash-password "..."`)
+      # or leave empty to auto-generate a random password on first boot (printed to docker logs).
+      # - LITEMEDIA_PASSWORD_HASH=pbkdf2_sha256$100000$...
+    volumes:
+      - /path/to/your/videos:/data/media:ro
+      - ./state:/data/state

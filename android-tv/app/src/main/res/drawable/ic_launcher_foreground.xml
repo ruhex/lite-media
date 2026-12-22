@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <path
+        android:fillColor="#171717"
+        android:pathData="M0,0h80v80h-80z" />
+    <!-- Film frame outline -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,18 L56,18 A8,8 0 0,1 64,26 L64,54 A8,8 0 0,1 56,62 L24,62 A8,8 0 0,1 16,54 L16,26 A8,8 0 0,1 24,18 Z"
+        android:strokeWidth="3"
+        android:strokeColor="#E5E5E5" />
+    <!-- Left sprocket holes -->
+    <path android:fillColor="#737373" android:pathData="M21,24h5v6h-5z" />
+    <path android:fillColor="#737373" android:pathData="M21,37h5v6h-5z" />
+    <path android:fillColor="#737373" android:pathData="M21,50h5v6h-5z" />
+    <!-- Right sprocket holes -->
+    <path android:fillColor="#737373" android:pathData="M54,24h5v6h-5z" />
+    <path android:fillColor="#737373" android:pathData="M54,37h5v6h-5z" />
+    <path android:fillColor="#737373" android:pathData="M54,50h5v6h-5z" />
+    <!-- Ruby play triangle -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M35,30 L49,40 L35,50 Z" />
+</vector>

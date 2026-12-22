@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LiteMedia</string>
+
+    <!-- Errors & Networking -->
+    <string name="err_invalid_server_url">Invalid server URL</string>
+    <string name="err_enter_server_url">Enter a URL like http://localhost:8096</string>
+    <string name="err_code_expired">Code expired — press \"New code\"</string>
+    <string name="err_connection">Cannot reach server: %1$s</string>
+    <string name="err_check_ip_port">check IP and port</string>
+    <string name="err_invalid_credentials">Invalid username or password</string>
+    <string name="err_rate_limited">Too many login attempts — wait a moment</string>
+    <string name="err_server_code">Server error (%1$d)</string>
+    <string name="err_load_failed">Load failed</string>
+    <string name="err_delete_failed">Delete failed: %1$s</string>
+
+    <!-- Connect Screen -->
+    <string name="connect_by_code">Use code</string>
+    <string name="connect_by_password">Use password</string>
+    <string name="connect_code_unavailable">Code unavailable</string>
+    <string name="connect_pair_hint">Open %1$s in a browser → click \"TV\" and enter the code</string>
+    <string name="connect_server">Server</string>
+    <string name="connect_server_address">Server URL</string>
+    <string name="connect_new_code">New code</string>
+    <string name="connect_username">Username</string>
+    <string name="connect_password">Password</string>
+    <string name="connect_connecting">Connecting...</string>
+    <string name="connect_sign_in">Sign in</string>
+
+    <!-- Navigation & Library -->
+    <string name="nav_back">Back</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_all_videos">All videos</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_unwatched">Unwatched</string>
+    <string name="nav_rescan">Rescan</string>
+    <string name="nav_logout">Sign out</string>
+    <string name="library_search_title">Search: %1$s</string>
+    <string name="library_search_placeholder">Search library...</string>
+    <string name="library_find">Find</string>
+    <string name="library_reset">Reset</string>
+    <string name="library_continue">Continue Watching</string>
+    <string name="library_folders">Folders</string>
+    <string name="library_videos">Videos</string>
+    <string name="library_empty">Nothing found</string>
+    <string name="library_video_count">%1$d videos · %2$s</string>
+    <string name="library_resume_at">at %1$s</string>
+    <string name="sort_recent">Recent</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_size">Size</string>
+    <string name="sort_duration">Duration</string>
+
+    <!-- Context & Delete Dialog -->
+    <string name="ctx_resume">Resume from %1$s</string>
+    <string name="ctx_play_restart">Play from start</string>
+    <string name="ctx_play">Play</string>
+    <string name="ctx_fav_add">Add to favorites</string>
+    <string name="ctx_fav_remove">Remove from favorites</string>
+    <string name="ctx_watched_mark">Mark as watched</string>
+    <string name="ctx_watched_unmark">Mark as unwatched</string>
+    <string name="ctx_delete">Delete video</string>
+    <string name="ctx_close">Close</string>
+    <string name="delete_title">Delete video from disk?</string>
+    <string name="delete_desc">If this is the only file in its LT-Seed torrent, the torrent will be deleted. If part of a multi-file torrent, the torrent will be paused.</string>
+    <string name="delete_cancel">Cancel</string>
+    <string name="delete_confirm">Yes, delete permanently</string>
+
+    <!-- Toasts -->
+    <string name="toast_rescan_started">Library rescan started</string>
+    <string name="toast_fav_added">Added to favorites ★</string>
+    <string name="toast_fav_removed">Removed from favorites</string>
+    <string name="toast_watched">Marked as watched ✓</string>
+    <string name="toast_unwatched">Marked as unwatched</string>
+    <string name="toast_deleted_torrent">Deleted • Torrent removed from LT-Seed</string>
+    <string name="toast_deleted_paused">Deleted • Torrent paused in LT-Seed</string>
+    <string name="toast_deleted_file">File deleted from disk</string>
+
+    <!-- Player -->
+    <string name="player_switching_hls">Switching to HLS...</string>
+    <string name="player_preparing_mode">Preparing %1$s...</string>
+    <string name="player_error_mode">Error (%1$s): %2$s</string>
+    <string name="player_error_load">Load error: %1$s</string>
+    <string name="player_error_prefix">Error</string>
+    <string name="player_subs_generating">Generating Russian subtitles...</string>
+    <string name="player_prev">Previous</string>
+    <string name="player_next">Next</string>
+    <string name="player_play">Play</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_subs_ru">Subtitles RU</string>
+    <string name="player_favorite">Favorite</string>
+    <string name="player_watched">Watched</string>
+    <string name="player_delete">Delete video</string>
+</resources>

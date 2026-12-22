@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LiteMedia</string>
+
+    <!-- Errors & Networking -->
+    <string name="err_invalid_server_url">Некорректный URL сервера</string>
+    <string name="err_enter_server_url">Укажите URL вида http://localhost:8096</string>
+    <string name="err_code_expired">Код истёк — нажмите «Новый код»</string>
+    <string name="err_connection">Нет связи с сервером: %1$s</string>
+    <string name="err_check_ip_port">проверьте IP и порт</string>
+    <string name="err_invalid_credentials">Неверный логин или пароль</string>
+    <string name="err_rate_limited">Слишком много попыток входа — подождите немного</string>
+    <string name="err_server_code">Ошибка сервера (%1$d)</string>
+    <string name="err_load_failed">Ошибка загрузки</string>
+    <string name="err_delete_failed">Ошибка удаления: %1$s</string>
+
+    <!-- Connect Screen -->
+    <string name="connect_by_code">По коду</string>
+    <string name="connect_by_password">По паролю</string>
+    <string name="connect_code_unavailable">Код не получен</string>
+    <string name="connect_pair_hint">Откройте %1$s в браузере → нажмите «ТВ» и введите код</string>
+    <string name="connect_server">Сервер</string>
+    <string name="connect_server_address">Адрес сервера</string>
+    <string name="connect_new_code">Новый код</string>
+    <string name="connect_username">Логин</string>
+    <string name="connect_password">Пароль</string>
+    <string name="connect_connecting">Подключение...</string>
+    <string name="connect_sign_in">Войти</string>
+
+    <!-- Navigation & Library -->
+    <string name="nav_back">Назад</string>
+    <string name="nav_search">Поиск</string>
+    <string name="nav_home">Главная</string>
+    <string name="nav_all_videos">Все видео</string>
+    <string name="nav_favorites">Избранное</string>
+    <string name="nav_unwatched">Непросмотренные</string>
+    <string name="nav_rescan">Обновить</string>
+    <string name="nav_logout">Выйти</string>
+    <string name="library_search_title">Поиск: %1$s</string>
+    <string name="library_search_placeholder">Поиск по библиотеке...</string>
+    <string name="library_find">Найти</string>
+    <string name="library_reset">Сброс</string>
+    <string name="library_continue">Продолжить просмотр</string>
+    <string name="library_folders">Папки</string>
+    <string name="library_videos">Видео</string>
+    <string name="library_empty">Ничего не найдено</string>
+    <string name="library_video_count">%1$d видео · %2$s</string>
+    <string name="library_resume_at">с %1$s</string>
+    <string name="sort_recent">Недавние</string>
+    <string name="sort_name">По имени</string>
+    <string name="sort_size">По размеру</string>
+    <string name="sort_duration">По длительности</string>
+
+    <!-- Context & Delete Dialog -->
+    <string name="ctx_resume">Продолжить с %1$s</string>
+    <string name="ctx_play_restart">Смотреть сначала</string>
+    <string name="ctx_play">Смотреть</string>
+    <string name="ctx_fav_add">В избранное</string>
+    <string name="ctx_fav_remove">Убрать из избранного</string>
+    <string name="ctx_watched_mark">Отметить просмотренным</string>
+    <string name="ctx_watched_unmark">Снять отметку просмотра</string>
+    <string name="ctx_delete">Удалить видео</string>
+    <string name="ctx_close">Закрыть</string>
+    <string name="delete_title">Удалить видео с диска?</string>
+    <string name="delete_desc">Если в LT-Seed это единственный файл раздачи — раздача удалится полностью; если файлов несколько — раздача встанет на паузу.</string>
+    <string name="delete_cancel">Отмена</string>
+    <string name="delete_confirm">Да, удалить навсегда</string>
+
+    <!-- Toasts -->
+    <string name="toast_rescan_started">Сканирование библиотеки запущено</string>
+    <string name="toast_fav_added">Добавлено в избранное ★</string>
+    <string name="toast_fav_removed">Убрано из избранного</string>
+    <string name="toast_watched">Отмечено как просмотренное ✓</string>
+    <string name="toast_unwatched">Снята отметка просмотра</string>
+    <string name="toast_deleted_torrent">Удалено • Раздача удалена из LT-Seed</string>
+    <string name="toast_deleted_paused">Удалено • Раздача поставлена на паузу в LT-Seed</string>
+    <string name="toast_deleted_file">Файл удалён с диска</string>
+
+    <!-- Player -->
+    <string name="player_switching_hls">Переключение на HLS...</string>
+    <string name="player_preparing_mode">Подготовка %1$s...</string>
+    <string name="player_error_mode">Ошибка (%1$s): %2$s</string>
+    <string name="player_error_load">Ошибка загрузки: %1$s</string>
+    <string name="player_error_prefix">Ошибка</string>
+    <string name="player_subs_generating">Генерация русских субтитров...</string>
+    <string name="player_prev">Предыдущее</string>
+    <string name="player_next">Следующее</string>
+    <string name="player_play">Играть</string>
+    <string name="player_pause">Пауза</string>
+    <string name="player_subs_ru">Субтитры RU</string>
+    <string name="player_favorite">Избранное</string>
+    <string name="player_watched">Просмотрено</string>
+    <string name="player_delete">Удалить видео</string>
+</resources>
